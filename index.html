@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>家庭点菜</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">HOME MENU</p>
+        <h1>今天吃什么？</h1>
+        <p class="subtitle">选好菜，再按家里口味挑配料。</p>
+      </div>
+      <button class="cart-button" id="open-cart" type="button" aria-label="查看已点菜品">
+        已点 <span id="cart-count">0</span> 道
+      </button>
+    </header>
+
+    <main>
+      <section class="menu-section" aria-labelledby="menu-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MENU</p>
+            <h2 id="menu-title">点菜</h2>
+          </div>
+          <div class="section-actions">
+            <p>可编辑每道菜的配料，保存后会保留</p>
+            <button id="open-new-dish" class="add-dish-button" type="button">＋ 添加菜品</button>
+          </div>
+        </div>
+        <div id="dish-grid" class="dish-grid"></div>
+      </section>
+    </main>
+
+    <aside id="cart-panel" class="cart-panel" aria-label="已点菜品" aria-hidden="true">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">YOUR ORDER</p>
+          <h2>已点菜品</h2>
+        </div>
+        <button class="icon-button" id="close-cart" type="button" aria-label="关闭">×</button>
+      </div>
+      <div id="cart-items" class="cart-items">
+        <p class="empty-state">还没有点菜，去选几道喜欢的吧。</p>
+      </div>
+      <div class="cart-footer">
+        <p>共 <strong id="footer-count">0</strong> 道菜</p>
+        <button class="primary-button" id="confirm-order" type="button" disabled>确认并下载 Excel</button>
+      </div>
+    </aside>
+    <div id="backdrop" class="backdrop" hidden></div>
+
+    <dialog id="ingredient-dialog" class="ingredient-dialog">
+      <form method="dialog" id="ingredient-form">
+        <button class="dialog-close icon-button" value="cancel" type="submit" formnovalidate aria-label="关闭">×</button>
+        <div id="dialog-image" class="dialog-image"></div>
+        <p class="eyebrow">INGREDIENTS</p>
+        <h2 id="dialog-title">菜品</h2>
+        <p class="dialog-copy">选择这道菜要用的配料；不选则按默认做法记录。</p>
+        <div id="ingredient-options" class="ingredient-options"></div>
+        <div class="dialog-actions">
+          <button class="secondary-button" value="cancel" type="submit" formnovalidate>取消</button>
+          <button class="primary-button" id="add-dish" value="default" type="submit">加入菜单</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="edit-ingredients-dialog" class="ingredient-dialog edit-dialog">
+      <form method="dialog" id="edit-ingredients-form">
+        <button class="dialog-close icon-button" value="cancel" type="submit" formnovalidate aria-label="关闭">×</button>
+        <p class="eyebrow">EDIT INGREDIENTS</p>
+        <h2 id="edit-dialog-title">编辑配料</h2>
+        <p class="dialog-copy">每种配料用中文逗号、英文逗号或换行分隔。保存后，下次打开页面仍会保留。</p>
+        <label class="sr-only" for="ingredient-editor">配料</label>
+        <textarea id="ingredient-editor" rows="7" placeholder="例如：鸡蛋，番茄，小葱"></textarea>
+        <div class="dialog-actions">
+          <button class="secondary-button" value="cancel" type="submit" formnovalidate>取消</button>
+          <button class="primary-button" id="save-ingredients" value="default" type="submit">保存配料</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="new-dish-dialog" class="ingredient-dialog edit-dialog">
+      <form method="dialog" id="new-dish-form">
+        <button class="dialog-close icon-button" value="cancel" type="submit" formnovalidate aria-label="关闭">×</button>
+        <p class="eyebrow">NEW DISH</p>
+        <h2>添加新菜品</h2>
+        <div class="field-grid">
+          <label>菜品名称<input id="new-dish-name" required maxlength="30" placeholder="例如：糖醋里脊" /></label>
+          <label>菜品介绍（可选）<input id="new-dish-description" maxlength="80" placeholder="例如：酸甜酥脆，很受欢迎" /></label>
+          <label>配料<textarea id="new-dish-ingredients" rows="4" required placeholder="每种配料用逗号或换行分隔&#10;例如：里脊肉，番茄酱，白糖"></textarea></label>
+          <label>菜品图片（可选）<input id="new-dish-image" type="file" accept="image/*" capture="environment" /></label>
+          <div id="new-image-preview" class="new-image-preview">未选择图片</div>
+        </div>
+        <p class="upload-note">手机上点击“菜品图片”可拍照或从相册选择。图片会自动压缩后保存。</p>
+        <div class="dialog-actions">
+          <button class="secondary-button" value="cancel" type="submit" formnovalidate>取消</button>
+          <button class="primary-button" value="default" type="submit">保存新菜品</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
+
